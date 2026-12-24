@@ -1,0 +1,18 @@
+.ui-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--size-2) var(--size-4); padding: var(--size-3) var(--size-4); border: 1px solid var(--ui-control); border-radius: var(--ui-radius); }
+.ui-notice > * { margin: 0; }
+.ui-notice[role=alert] { border-color: var(--ui-error); }
+
+dialog { inline-size: min(27rem, calc(100% - 2rem)); padding: var(--size-5); border: 1px solid var(--ui-line); border-radius: var(--ui-radius-lg); }
+/* Full screen, for one task from start to finish. Put a ui-focus in it. */
+dialog.ui-full { inline-size: 100%; block-size: 100dvh; max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; border-radius: 0; }
+dialog form { display: grid; gap: var(--size-4); }
+dialog form > * { margin: 0; }
+dialog footer { display: flex; justify-content: flex-end; gap: var(--size-2); }
+
+/* Menu: <div popover id="m" class="ui-menu"> opened by <button popovertarget="m"> */
+.ui-menu { padding: var(--size-1); border: 1px solid var(--ui-line); border-radius: var(--ui-radius); min-inline-size: 11rem; }
+.ui-menu :is(button, .btn) { --btn-stroke: transparent; justify-content: flex-start; inline-size: 100%; --btn-radius: calc(var(--ui-radius) - 3px); }
+.ui-menu hr { margin-block: var(--size-1); }
+
+.ui-toast { position: fixed; z-index: 100; inset-block-end: calc(var(--size-5) + env(safe-area-inset-bottom, 0px)); inset-inline: 0; margin-inline: auto; inline-size: fit-content; max-inline-size: calc(100% - 2rem); display: flex; align-items: center; gap: var(--size-4); padding: var(--size-2) var(--size-4); min-block-size: 2.75rem; border-radius: var(--ui-radius); background: var(--ui-fg); color: var(--ui-bg); }
+.ui-toast button { --btn-stroke: var(--ui-control); }

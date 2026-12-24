@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel UI</title>
+<link rel="icon" href="examples/favicon.svg">
+<link rel="stylesheet" href="dist/ui.css">
+<script src="dist/ui.global.js"></script>
+<style>
+  /* Only for this page */
+  html { scroll-padding-block-start: 1rem; }
+  .docs { max-inline-size: 72rem; }
+  .docs > section { padding-block: 2rem; border-block-start: 1px solid var(--ui-line); }
+  .docs > section > h2 { margin-block: 0 .25rem; font-size: 1.5rem; } .docs > section > p { max-inline-size: 60ch; margin-block: 0 1.25rem; }
+  .demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 2rem 1.5rem; align-items: start; }
+  .demos figure { margin: 0; min-inline-size: 0; } .demos .span { grid-column: 1 / -1; }
+  figcaption { margin-block-end: .5rem; font-weight: 500; color: var(--ui-muted); }
+  .demo > :is(h1, h2, h3):first-child { margin-block-start: 0; }
+  .source { border: 0; padding-block: .5rem 0; } .source summary { font-weight: 400; font-size: .8125rem; color: var(--ui-muted); }
+  .source pre { position: relative; margin: .5rem 0 0; padding: .75rem; max-block-size: 22rem; border-radius: var(--ui-radius); font-size: .8125rem; }
+  .source button { margin-block-start: .5rem; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1rem; } .sw :is(i, code, small) { display: block; } .sw code { background: none; padding: 0; }
+  .sw i { block-size: 3.5rem; border: 1px solid var(--ui-line); border-radius: var(--ui-radius); margin-block-end: .5rem; }
+  .frame { border: 1px solid var(--ui-control); border-radius: 1rem; overflow: hidden; }
+  .frame > * { min-block-size: 24rem; } .frame.wide > * { min-block-size: 12rem; } .frame .ui-page { min-block-size: 0; } .frame .ui-side { position: static; align-self: auto; block-size: auto; }
+  .fig { display: block; inline-size: 80%; margin-inline: auto; fill: var(--ui-bg); stroke: var(--ui-accent); stroke-width: 1.5; } .fig .on { fill: var(--ui-accent); }
+</style>
+</head>
+<body>
+<div class="ui-shell ui-two">
+<aside class="ui-side" aria-label="Contents">
+  <strong>Pixel UI</strong>
+  <nav class="ui-sidenav" aria-label="Parts"><a href="#colour">Colour</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#forms">Forms</a><a href="#state">State</a><a href="#cards">Cards</a><a href="#tiles">Tiles</a><a href="#feedback">Feedback</a><a href="#navigation">Navigation</a><a href="#data">Data</a><a href="#layouts">Layouts</a></nav>
+  <small>Examples</small>
+  <nav class="ui-sidenav" aria-label="Examples"><a href="examples/operations.html">Operations</a><a href="examples/invoices.html">Invoices</a><a href="examples/planning.html">Planning</a><a href="examples/desks.html">Desks</a><a href="examples/timesheet.html">Timesheet</a></nav>
+</aside>
+<main class="docs">
+<section id="start" style="border: 0; padding-block-start: 0">
+<h1>Every part of Pixel UI</h1>
+<p>Open <b>HTML</b> under a part to copy it. Setup and updating are in the README.</p>
+</section>
+<section id="colour">
+<h2>Colour</h2>
+<p>Paper white, ink, a few warm greys and one accent. Red is only for problems. Use the variables, not the hex values.</p>
+<div class="demos">
+<figure class="span"><div class="demo swatches"><div class="sw"><i style="background:var(--ui-fg)"></i><code>--ui-fg</code><small>Text</small></div><div class="sw"><i style="background:var(--ui-muted)"></i><code>--ui-muted</code><small>Quiet text</small></div><div class="sw"><i style="background:var(--ui-control)"></i><code>--ui-control</code><small>Borders of controls</small></div><div class="sw"><i style="background:var(--ui-line)"></i><code>--ui-line</code><small>Dividers</small></div><div class="sw"><i style="background:var(--ui-wash)"></i><code>--ui-wash</code><small>Quiet surface</small></div><div class="sw"><i style="background:var(--ui-tint)"></i><code>--ui-tint</code><small>Chosen or done</small></div><div class="sw"><i style="background:var(--ui-accent)"></i><code>--ui-accent</code><small>Actions, focus, state</small></div><div class="sw"><i style="background:var(--ui-error)"></i><code>--ui-error</code><small>Problems only</small></div></div></figure>
+<figure class="span"><figcaption>Theme switch (needs ui.js). Leave out System for a plain light and dark switch.</figcaption><div class="demo "><fieldset class="ui-segment" data-theme-switch aria-label="Theme">
+  <label><input type="radio" name="theme" value=""> System</label>
+  <label><input type="radio" name="theme" value="light"> Light</label>
+  <label><input type="radio" name="theme" value="dark"> Dark</label>
+</fieldset></div></figure>
+</div>
+</section>
+<section id="type">
+<h2>Type</h2>
+<p>Mona Sans for headings, Inter for everything else, JetBrains Mono for code. Numbers you read at a glance get their own class.</p>
+<div class="demos">
+<figure class=""><figcaption>Headings and text</figcaption><div class="demo "><h1>Page title</h1>
+<h2>Section</h2>
+<h3>Card or group</h3>
+<p>Body text with a <a href="#type">link</a> and <code>code</code>. <small>Small, quiet text.</small></p></div></figure>
+<figure class=""><figcaption>Numbers</figcaption><div class="demo "><div class="ui-row">
+  <span class="ui-number">1h30m</span>
+  <span class="ui-number ui-lg">3.75</span>
+  <span class="ui-number ui-xl">0:42</span>
+</div></div></figure>
+</div>
+</section>
+<section id="buttons">
+<h2>Buttons</h2>
+<p>A plain <code>&lt;button&gt;</code> is already styled. Use one primary button per view.</p>
+<div class="demos">
+<figure class=""><figcaption>Kinds</figcaption><div class="demo "><div class="ui-row">
+  <button type="button" class="ui-primary">Save entry</button>
+  <button type="button">Default</button>
+  <button type="button" class="ui-quiet">Quiet</button>
+  <button type="button" class="ui-danger">Delete</button>
+  <button type="button" class="ui-link">Looks like a link</button>
+  <a class="btn" href="#buttons">A link as button</a>
+</div></div></figure>
+<figure class=""><figcaption>Sizes</figcaption><div class="demo "><div class="ui-row">
+  <button type="button" class="ui-sm">Small</button>
+  <button type="button">Default</button>
+  <button type="button" class="ui-primary ui-lg">Large</button>
+</div></div></figure>
+<figure class=""><figcaption>Full width</figcaption><div class="demo "><button type="button" class="ui-primary ui-lg ui-block">Save and continue</button></div></figure>
+<figure class=""><figcaption>Icon only</figcaption><div class="demo "><div class="ui-row">
+  <button type="button" class="ui-icon" aria-label="Previous day">‹</button>
+  <button type="button" class="ui-icon" aria-label="Next day">›</button>
+  <button type="button" class="ui-icon ui-sm ui-quiet" aria-label="Remove">×</button>
+</div></div></figure>
+<figure class=""><figcaption>States</figcaption><div class="demo "><div class="ui-row">
+  <button type="button" disabled>Disabled</button>
+  <button type="button" aria-busy="true">Generating</button>
+  <button type="button" class="ui-primary" aria-busy="true">Saving</button>
+  <button type="button" aria-pressed="true">Pressed</button>
+</div></div></figure>
+<figure class=""><figcaption>Group</figcaption><div class="demo "><div class="ui-group" role="group" aria-label="View">
+  <button type="button" aria-pressed="true">Day</button>
+  <button type="button" aria-pressed="false">Week</button>
+  <button type="button" aria-pressed="false">Month</button>
+</div></div></figure>
+</div>
+</section>
+<section id="forms">
+<h2>Forms</h2>
+<p>Native inputs, so date, time and number pickers work on every device.</p>
+<div class="demos">
+<figure class=""><figcaption>Fields</figcaption><div class="demo "><div class="ui-stack">
+  <label class="ui-field">Name <input placeholder="Project name"></label>
+  <label class="ui-field">State <select><option>Live</option><option>Paused</option></select></label>
+  <label class="ui-field">Start <input type="time" value="13:00"></label>
+  <label class="ui-field">Note <textarea placeholder="What to pick up next time"></textarea> <small>Saved as you type.</small></label>
+</div></div></figure>
+<figure class=""><figcaption>Error</figcaption><div class="demo "><label class="ui-field">Minutes
+  <input type="number" value="0" aria-invalid="true" aria-describedby="e1">
+  <small id="e1">Enter at least 1 minute.</small>
+</label></div></figure>
+<figure class=""><figcaption>Search</figcaption><div class="demo "><div class="ui-row">
+  <input class="ui-grow" type="search" aria-label="Find a project" placeholder="Find a project">
+  <button type="button">Search</button>
+</div></div></figure>
+<figure class=""><figcaption>Choices</figcaption><div class="demo "><label class="ui-check"><input type="checkbox" checked> Include in the total</label>
+<label class="ui-check"><input type="radio" name="r" checked> This ticket only</label>
+<label class="ui-check"><input type="radio" name="r"> Every ticket in the list</label>
+<label class="ui-check"><input type="checkbox" role="switch" checked> Email me when it is done</label></div></figure>
+<figure class=""><figcaption>One of a few</figcaption><div class="demo "><fieldset class="ui-segment" aria-label="Priority">
+  <label><input type="radio" name="w"> Low</label>
+  <label><input type="radio" name="w" checked> Normal</label>
+  <label><input type="radio" name="w"> High</label>
+  <label><input type="radio" name="w"> Urgent</label>
+</fieldset></div></figure>
+<figure class=""><figcaption>Stepper (needs ui.js)</figcaption><div class="demo "><div class="ui-stepper">
+  <button type="button" data-step="-1" aria-label="Fewer seats">−</button>
+  <input type="number" value="12" min="0" max="50" aria-label="Seats">
+  <button type="button" data-step="1" aria-label="More seats">+</button>
+</div></div></figure>
+<figure class=""><figcaption>Slider</figcaption><div class="demo "><label class="ui-field">Confidence <input type="range" min="0" max="5" step=".25" value="3.75"></label></div></figure>
+</div>
+</section>
+<section id="state">
+<h2>State</h2>
+<p>One vocabulary everywhere: <code>todo</code>, <code>now</code>, <code>done</code> and <code>problem</code>. The shape carries the meaning, so it works without colour. Always add a word.</p>
+<div class="demos">
+<figure class=""><figcaption>Marker</figcaption><div class="demo "><div class="ui-row" style="gap: 1.5rem">
+  <span class="ui-state" data-state="todo">Ready</span>
+  <span class="ui-state" data-state="now">Building</span>
+  <span class="ui-state" data-state="done">Logged</span>
+  <span class="ui-state" data-state="problem">No service</span>
+</div></div></figure>
+<figure class=""><figcaption>Counting pixels</figcaption><div class="demo "><div class="ui-row" style="gap: 1.5rem">
+  <span class="ui-pixels" role="img" aria-label="1 of 3 done"><i data-state="done"></i><i data-state="now"></i><i></i></span>
+  <span class="ui-pixels ui-lg" role="img" aria-label="1 of 3 done"><i data-state="done"></i><i data-state="now"></i><i></i></span>
+</div></div></figure>
+<figure class=""><figcaption>Steps</figcaption><div class="demo "><div class="ui-steps" role="img" aria-label="Step 2 of 6"><i data-state="done"></i><i data-state="now"></i><i></i><i></i><i></i><i></i></div></div></figure>
+<figure class=""><figcaption>Bar</figcaption><div class="demo "><span class="ui-bar" style="--value: 70%" role="img" aria-label="70%"></span></div></figure>
+</div>
+</section>
+<section id="cards">
+<h2>Cards</h2>
+<p>For reading. If you press the thing itself to change it, use a tile.</p>
+<div class="demos">
+<figure class=""><figcaption>Plain</figcaption><div class="demo "><article class="ui-card">
+  <h3>Backups</h3>
+  <p>Last run finished without errors.</p>
+</article></div></figure>
+<figure class=""><figcaption>Quiet</figcaption><div class="demo "><article class="ui-card ui-plain">
+  <h3>Good to know</h3>
+  <p>Backups are kept for 30 days.</p>
+</article></div></figure>
+<figure class=""><figcaption>Header and actions</figcaption><div class="demo "><article class="ui-card">
+  <header><h3>Customer portal</h3> <span class="ui-state" data-state="done">Live</span></header>
+  <p>Orders, invoices and support requests.</p>
+  <footer><small>Changed today</small> <button type="button" class="ui-sm">Open</button></footer>
+</article></div></figure>
+<figure class=""><figcaption>Number</figcaption><div class="demo "><article class="ui-card">
+  <h3>Billable</h3>
+  <p class="ui-number ui-lg">4h30m</p>
+  <small>86% of the day</small>
+</article></div></figure>
+<figure class=""><figcaption>Whole card is a link</figcaption><div class="demo "><a class="ui-card" href="#cards">
+  <h3>Timesheet</h3>
+  <p>Review yesterday and log it.</p>
+</a></div></figure>
+<figure class=""><figcaption>Selected</figcaption><div class="demo "><article class="ui-card" aria-current="true">
+  <h3>Business plan</h3>
+  <p>Support on working days, reply within four hours.</p>
+</article></div></figure>
+<figure class=""><figcaption>Problem</figcaption><div class="demo "><article class="ui-card" data-state="problem">
+  <header><h3>Invoice export</h3> <span class="ui-state" data-state="problem">Failing</span></header>
+  <p>Last night’s export stopped. <a href="#cards">Open the log</a></p>
+</article></div></figure>
+<figure class=""><figcaption>With a picture</figcaption><div class="demo "><article class="ui-card">
+  <div class="ui-media"><svg class="fig" viewBox="0 0 120 60" aria-hidden="true"><path d="M34 30h16M70 30h16"/><rect x="4" y="18" width="30" height="24" rx="2"/><rect class="on" x="50" y="18" width="20" height="24" rx="2"/><rect x="86" y="18" width="30" height="24" rx="2"/></svg></div>
+  <h3>Network overview</h3>
+  <p>Traffic passes one gateway before it reaches the servers.</p>
+</article></div></figure>
+<figure class=""><figcaption>Empty</figcaption><div class="demo "><div class="ui-empty">
+  <p>No entries for this day yet.</p>
+  <button type="button">Generate</button>
+</div></div></figure>
+</div>
+</section>
+<section id="tiles">
+<h2>Tiles</h2>
+<p>A control and its state in one. The standard for small apps. Set <code>--tile</code> on the grid to change the smallest width.</p>
+<div class="demos">
+<figure class=""><figcaption>Things to do</figcaption><div class="demo "><div class="ui-tiles">
+  <button type="button" class="ui-tile" data-state="done">
+    <span><b>Back up</b> <small>Complete</small></span>
+    <span class="ui-pixels" role="img" aria-label="3 of 3 done"><i data-state="done"></i><i data-state="done"></i><i data-state="done"></i></span>
+  </button>
+  <button type="button" class="ui-tile" data-state="now">
+    <span><b>Deploy</b> <small>1 of 3 checks</small></span>
+    <span class="ui-pixels" role="img" aria-label="1 of 3 done"><i data-state="done"></i><i data-state="now"></i><i></i></span>
+  </button>
+  <button type="button" class="ui-tile">
+    <span><b>Verify</b> <small>0 of 3 checks</small></span>
+    <span class="ui-pixels" role="img" aria-label="0 of 3 done"><i></i><i></i><i></i></span>
+  </button>
+</div></div></figure>
+<figure class=""><figcaption>Things to choose</figcaption><div class="demo "><div class="ui-tiles">
+  <button type="button" class="ui-tile" aria-pressed="true"><span class="ui-number">1h30m</span> <span>Opening hours</span></button>
+  <button type="button" class="ui-tile" aria-pressed="false"><span class="ui-number">15m</span> <span>Email</span></button>
+  <button type="button" class="ui-tile" data-state="problem"><span class="ui-number">30m</span> <span class="ui-state" data-state="problem">No service</span></button>
+</div></div></figure>
+<figure class=""><figcaption>Number tile</figcaption><div class="demo "><div class="ui-tile">
+  <span>Security</span>
+  <div class="ui-stepper">
+    <button type="button" data-step="-1" aria-label="Lower security">−</button>
+    <input type="number" value="4" min="1" max="5" aria-label="Security">
+    <button type="button" data-step="1" aria-label="Raise security">+</button>
+  </div>
+</div></div></figure>
+<figure class=""><figcaption>Timer tile</figcaption><div class="demo "><div class="ui-tiles">
+  <div class="ui-tile ui-wide ui-drain" style="--value: 70%">
+    <span>Watch the error rate</span>
+    <span class="ui-number ui-lg">0:42</span>
+    <div class="ui-row ui-between"><button type="button">Add 30s</button> <button type="button">Continue now</button></div>
+  </div>
+</div></div></figure>
+</div>
+</section>
+<section id="feedback">
+<h2>Feedback</h2>
+<p>Say what happened and what to do next.</p>
+<div class="demos">
+<figure class=""><figcaption>Notice</figcaption><div class="demo "><div class="ui-notice" role="status">
+  <p>A new draft is ready.</p>
+  <button type="button" class="ui-sm">Show</button>
+</div></div></figure>
+<figure class=""><figcaption>Problem</figcaption><div class="demo "><div class="ui-notice" role="alert">
+  <p><b>Could not reach the server.</b> Your changes are kept and sent later.</p>
+  <button type="button" class="ui-sm">Try again</button>
+</div></div></figure>
+<figure class=""><figcaption>Toast (needs ui.js)</figcaption><div class="demo "><button type="button" onclick="ui.toast('Logged 1h', { action: 'Undo' })">Show a toast</button></div></figure>
+<figure class=""><figcaption>Dialog (needs ui.js)</figcaption><div class="demo "><button type="button" data-open="demo-dialog">Delete report</button>
+<dialog id="demo-dialog" aria-labelledby="dt">
+  <form method="dialog">
+    <h2 id="dt">Delete this report?</h2>
+    <p>The report of 23 December is removed for everyone.</p>
+    <footer>
+      <button type="button" data-close>Keep it</button>
+      <button class="ui-danger">Delete report</button>
+    </footer>
+  </form>
+</dialog></div></figure>
+<figure class=""><figcaption>Menu</figcaption><div class="demo "><button type="button" popovertarget="demo-menu">More</button>
+<div popover id="demo-menu" class="ui-menu">
+  <button type="button">Edit note</button>
+  <button type="button">Change ticket</button>
+  <hr>
+  <button type="button" class="ui-danger">Delete</button>
+</div></div></figure>
+<figure class=""><figcaption>Full screen dialog (needs ui.js)</figcaption><div class="demo "><button type="button" data-open="demo-full">Start restart</button>
+<dialog id="demo-full" class="ui-full ui-drain" style="--value: 40%" aria-labelledby="ft">
+  <div class="ui-focus">
+    <div class="ui-row ui-between"><small>Restart the server</small> <button type="button" class="ui-sm ui-quiet" data-close>Close</button></div>
+    <main role="presentation">
+      <h2 id="ft">Waiting for the server</h2>
+      <p class="ui-number ui-xl">0:24</p>
+    </main>
+    <button type="button" class="ui-primary ui-lg ui-block" data-close>Continue now</button>
+  </div>
+</dialog></div></figure>
+</div>
+</section>
+<section id="navigation">
+<h2>Navigation</h2>
+<p>Mark the current page with <code>aria-current</code>.</p>
+<div class="demos">
+<figure class=""><figcaption>Top bar with tabs</figcaption><div class="demo "><header class="ui-topbar">
+  <h1>Timesheet</h1>
+  <nav class="ui-tabs" aria-label="Main"><a href="#navigation" aria-current="page">Day</a> <a href="#navigation">Week</a> <a href="#navigation">Clients</a></nav>
+  <button type="button" class="ui-sm">Settings</button>
+</header></div></figure>
+<figure class=""><figcaption>Side navigation</figcaption><div class="demo "><nav class="ui-sidenav" aria-label="Side" style="background: var(--ui-wash); padding: .75rem">
+  <a href="#navigation" aria-current="page">Projects</a>
+  <a href="#navigation">Hosts</a>
+  <a href="#navigation">Jobs</a>
+</nav></div></figure>
+<figure class=""><figcaption>Dock</figcaption><div class="demo "><div class="ui-dock">
+  <button type="button">Reset</button>
+  <button type="button" class="ui-primary ui-grow">Submit</button>
+</div></div></figure>
+<figure class="span"><figcaption>App menu. Becomes a bar with tabs on a phone.</figcaption><div class="demo frame wide"><div class="ui-shell ui-two">
+  <aside class="ui-side" aria-label="App menu">
+    <strong>Customer portal</strong>
+    <nav class="ui-sidenav" aria-label="App menu"><a href="#navigation" aria-current="page">Orders</a> <a href="#navigation">Invoices</a> <a href="#navigation">Settings</a></nav>
+    <footer><small>Signed in as Noor</small></footer>
+  </aside>
+  <main role="presentation"><h2>Orders</h2></main>
+</div></div></figure>
+</div>
+</section>
+<section id="data">
+<h2>Data</h2>
+<p>For when there is more to compare than to press.</p>
+<div class="demos">
+<figure class=""><figcaption>Table</figcaption><div class="demo "><div class="ui-scroll">
+<table>
+  <thead><tr><th>Work</th><th>Service</th><th>State</th><th class="ui-num">Time</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Opening hours <small>ACME-42</small></th><td>Option 4</td><td><span class="ui-state" data-state="todo">Ready</span></td><td class="ui-num">1h30m</td></tr>
+    <tr><th scope="row">Wrong VAT <small>SUPPORT-101</small></th><td>E-com support</td><td><span class="ui-state" data-state="done">Logged</span></td><td class="ui-num">45m</td></tr>
+  </tbody>
+</table>
+</div></div></figure>
+<figure class=""><figcaption>Totals</figcaption><div class="demo "><dl class="ui-sums">
+  <div><dt>Tickets</dt><dd>3h45m</dd></div>
+  <div><dt>Other</dt><dd>1h30m</dd></div>
+  <div><dt>Total</dt><dd>5h15m</dd></div>
+</dl></div></figure>
+<figure class=""><figcaption>Facts</figcaption><div class="demo "><dl class="ui-facts">
+  <dt>Folder</dt><dd><code>/srv/portal</code></dd>
+  <dt>Branch</dt><dd>main</dd>
+</dl></div></figure>
+<figure class=""><figcaption>List</figcaption><div class="demo "><ul class="ui-list">
+  <li><button type="button" aria-pressed="true"><b>Customer portal</b> <span class="ui-state" data-state="now">In review</span> <small>Orders and invoices</small></button></li>
+  <li><button type="button" aria-pressed="false"><b>Reporting</b> <span class="ui-state" data-state="done">Approved</span> <small>Monthly figures</small></button></li>
+</ul></div></figure>
+<figure class=""><figcaption>Timeline</figcaption><div class="demo "><ol class="ui-rail">
+  <li data-state="done"><b>Requested</b><br><small>Monday, by Operations</small></li>
+  <li data-state="now"><div class="ui-card"><h3>In review</h3> <span class="ui-pixels ui-lg" role="img" aria-label="1 of 3 done"><i data-state="done"></i><i data-state="now"></i><i></i></span></div></li>
+  <li><b>Approved</b><br><small>Expected Friday</small></li>
+</ol></div></figure>
+<figure class=""><figcaption>Day on a clock</figcaption><div class="demo "><div class="ui-scroll">
+<div class="ui-hours" style="--from: 9; --to: 13">
+  <small style="--at: 540">9:00</small> <small style="--at: 600">10:00</small> <small style="--at: 660">11:00</small> <small style="--at: 720">12:00</small>
+  <button type="button" data-state="done" style="--at: 540; --for: 45">Wrong VAT</button>
+  <button type="button" aria-pressed="true" style="--at: 585; --for: 90">Opening hours</button>
+  <button type="button" data-state="problem" style="--at: 690; --for: 45">No service</button>
+</div>
+</div></div></figure>
+<figure class=""><figcaption>Week</figcaption><div class="demo "><ol class="ui-week">
+  <li data-state="done">Mon <b>8h</b></li><li>Tue <b></b></li><li data-state="done">Wed <b>6h</b></li><li aria-current="date">Thu <b></b></li><li>Fri <b></b></li><li>Sat <b></b></li><li>Sun <b></b></li>
+</ol></div></figure>
+<figure class=""><figcaption>Fold out</figcaption><div class="demo "><details>
+  <summary>Not logged (2)</summary>
+  <p>Entries under 2 minutes, and personal time.</p>
+</details></div></figure>
+<figure class="span"><figcaption>Line chart (needs ui.js)</figcaption><div class="demo "><div class="ui-chart" id="demo-chart"></div>
+<script type="module">
+  ui.chart(document.getElementById('demo-chart'), {
+    label: 'Orders per day',
+    head: 'Day',
+    limit: 150,
+    points: [['1 Dec', 84], ['2 Dec', 92], ['3 Dec', 88], ['4 Dec', 121], ['5 Dec', 146], ['6 Dec', 163], ['7 Dec', 118], ['8 Dec', 97]],
+  });
+</script></div></figure>
+</div>
+</section>
+<section id="layouts">
+<h2>Layouts</h2>
+<p>Put one of these on the outermost element. The previews are short; in a real app they fill the screen.</p>
+<div class="demos">
+<figure class=""><figcaption>Tiles app</figcaption><div class="demo frame"><div class="ui-app">
+  <main role="presentation" class="ui-stack">
+    <h1>Release 4.2.0</h1>
+    <div class="ui-tiles">
+      <button type="button" class="ui-tile" data-state="now"><b>Deploy</b></button>
+      <button type="button" class="ui-tile"><b>Verify</b></button>
+    </div>
+  </main>
+  <div class="ui-dock"><button type="button" class="ui-primary ui-grow">Submit</button></div>
+</div></div></figure>
+<figure class=""><figcaption>Focus</figcaption><div class="demo frame"><div class="ui-focus ui-drain" style="--value: 70%">
+  <div class="ui-steps"><i data-state="done"></i><i data-state="now"></i><i></i></div>
+  <main role="presentation">
+    <p>Watch the error rate</p>
+    <p class="ui-number ui-xl">0:42</p>
+  </main>
+  <button type="button" class="ui-primary ui-lg ui-block">Continue now</button>
+</div></div></figure>
+<figure class=""><figcaption>Remote</figcaption><div class="demo frame"><div class="ui-remote">
+  <main role="presentation"><p>Meeting room seats</p> <p class="ui-number ui-lg">12</p></main>
+  <div class="ui-keys">
+    <button type="button" aria-label="Less">−</button> <output>12 <small>seats</small></output> <button type="button" aria-label="More">+</button>
+    <button type="button">Previous</button> <button type="button">Note</button> <button type="button">Next</button>
+    <button type="button" class="ui-primary ui-block">Save and continue</button>
+  </div>
+</div></div></figure>
+<figure class="span"><figcaption>Workbench</figcaption><div class="demo frame wide"><div class="ui-shell">
+  <nav class="ui-sidenav" aria-label="Workbench"><a href="#layouts" aria-current="page">Projects</a></nav>
+  <ul class="ui-list"><li><button type="button" aria-pressed="true"><b>Customer portal</b></button></li></ul>
+  <main role="presentation"><h2>Customer portal</h2></main>
+</div></div></figure>
+<figure class="span"><figcaption>Two columns</figcaption><div class="demo frame wide"><div class="ui-shell ui-two">
+  <nav class="ui-sidenav" aria-label="Two columns"><a href="#layouts" aria-current="page">Docs</a></nav>
+  <main role="presentation"><h2>This page uses it</h2></main>
+</div></div></figure>
+<figure class=""><figcaption>Page</figcaption><div class="demo frame"><main role="presentation" class="ui-page">
+  <h1>Notes</h1>
+  <p>One readable column for text and script output. </p>
+</main></div></figure>
+<figure class="span"><figcaption>Wide page</figcaption><div class="demo frame wide"><main role="presentation" class="ui-page ui-full">
+  <h1>Access log</h1>
+  <p>The same page, using the whole width for tables.</p>
+</main></div></figure>
+<figure class=""><figcaption>Building blocks</figcaption><div class="demo "><div class="ui-stack">
+  <p class="ui-muted">ui-stack spaces things below each other, ui-row next to each other, ui-grow takes the space that is left.</p>
+  <div class="ui-row ui-between"><span>Left</span> <span>Right</span></div>
+</div></div></figure>
+</div>
+</section>
+</main>
+</div>
+<script>
+  // Show the HTML of every demo
+  document.querySelectorAll('.demo:not(.swatches)').forEach((demo) => {
+    const html = demo.innerHTML.replaceAll(' role="presentation"', '').trim();
+    const details = document.createElement('details');
+    details.className = 'source';
+    details.innerHTML = '<summary>HTML</summary><pre><code></code></pre><button type="button" class="ui-sm">Copy</button>';
+    details.querySelector('code').textContent = html;
+    details.querySelector('button').onclick = () => navigator.clipboard.writeText(html).then(() => ui.toast('Copied'), () => ui.toast('Could not copy'));
+    demo.after(details);
+  });
+</script>
+</body>
+</html>

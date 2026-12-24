@@ -1,0 +1,4 @@
+/* Shared by the portal examples: only spacing, the rest is Pixel UI. */
+.ui-shell > main > header { margin-block-end: var(--size-5); }
+h1, h2, h3 { margin-block-start: 0; }
+@media (width < 60rem) { .ui-side footer small { display: none; } } /* room for the theme switch */

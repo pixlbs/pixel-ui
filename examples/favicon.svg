@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <style>.c{fill:#B3342A}.f{fill:#9FCC5F}.b{fill:#173463}@media (prefers-color-scheme: dark){.b{fill:#F5F2EA}}</style>
+  <rect class="c" x="0" y="0" width="3" height="3"/>
+  <rect class="c" x="5" y="0" width="3" height="3"/>
+  <rect class="c" x="0" y="5" width="3" height="3"/>
+  <rect class="c" x="5" y="5" width="3" height="3"/>
+  <rect class="b" x="12" y="0" width="8" height="8"/>
+  <rect class="b" x="0" y="12" width="8" height="8"/>
+  <rect class="b" x="12" y="12" width="8" height="8"/>
+  <rect class="b" x="24" y="12" width="8" height="8"/>
+  <rect class="b" x="0" y="24" width="8" height="8"/>
+  <rect class="b" x="12" y="24" width="8" height="8"/>
+  <rect class="f" x="24" y="24" width="8" height="8"/>
+</svg>

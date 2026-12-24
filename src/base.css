@@ -1,0 +1,18 @@
+[hidden]:not([hidden=until-found]) { display: none !important; }
+h1, h2, h3, h4 { font-family: var(--ui-heading); letter-spacing: -.01em; }
+a { text-underline-offset: .2em; text-decoration-color: var(--ui-control); }
+a:hover { text-decoration-color: currentcolor; }
+:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+::selection { background: var(--ui-accent); color: var(--ui-on-accent); }
+::marker { color: var(--ui-muted); }
+hr { border-color: var(--ui-line); }
+small, .ui-muted { color: var(--ui-muted); font-size: .8125rem; }
+time, td, output { font-variant-numeric: tabular-nums; }
+
+/* Numbers you read from a distance */
+.ui-number { font-weight: 600; font-size: 1.75rem; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ui-number.ui-lg { font-size: 3rem; }
+.ui-number.ui-xl { font-size: clamp(4.5rem, 24vw, 6.5rem); line-height: 1; }
+
+details { border-block-end: 1px solid var(--ui-line); padding-block: var(--size-3); }
+summary { font-weight: 600; min-block-size: 1.5rem; }

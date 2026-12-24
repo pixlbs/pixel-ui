@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invoices</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="../dist/ui.css">
+<script src="../dist/ui.global.js"></script>
+<link rel="stylesheet" href="portal.css">
+<style>
+  .ui-shell { grid-template-columns: 13rem 19rem minmax(0, 1fr); }
+  .listhead { padding: var(--size-5) var(--size-4) var(--size-3); }
+  .view { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--size-6); align-items: start; }
+  .paper { padding: var(--size-8) var(--size-6); border: 1px solid var(--ui-line); box-shadow: 0 1px 3px rgb(11 20 38 / 8%), 0 8px 24px rgb(11 20 38 / 6%); font-size: .8125rem; }
+  .paper h3 { font-size: 1.125rem; } .paper p { margin: 0; } .paper table { margin-block: var(--size-6); --table-px: var(--size-2); }
+  .paper .foot { display: grid; grid-template-columns: 1fr auto; gap: var(--size-1) var(--size-6); margin-inline-start: auto; inline-size: fit-content; text-align: end; }
+  .paper mark { background: none; color: var(--ui-error); font-weight: 600; box-shadow: 0 0 0 2px var(--ui-error); padding: 0 .3em; }
+  .checks { list-style: none; margin: 0; padding: 0; } .checks li { margin: 0; padding-block: var(--size-3); border-block-end: 1px solid var(--ui-line); } .checks small { display: block; padding-inline-start: 1.125rem; }
+  @media (width < 80rem) { .view { grid-template-columns: minmax(0, 1fr); } .view > :last-child { order: -1; } }
+  @media (width < 60rem) { .ui-shell { grid-template-columns: minmax(0, 1fr); } .paper { padding: var(--size-4); } }
+</style>
+</head>
+<body>
+<div class="ui-shell">
+<aside class="ui-side" data-page="Invoices"></aside>
+<section aria-label="Invoices">
+  <div class="listhead ui-stack" style="--gap: .75rem"><h1>Invoices</h1>
+    <fieldset class="ui-segment" aria-label="Show"><label><input type="radio" name="show" value="open" checked> <span id="n-open"></span></label><label><input type="radio" name="show" value="done"> <span id="n-done"></span></label></fieldset></div>
+  <ul class="ui-list" id="list"></ul>
+</section>
+<main id="detail" tabindex="-1" style="outline: 0"></main>
+</div>
+<dialog id="reason" aria-labelledby="rt"><form method="dialog"><h2 id="rt">Approve with a difference?</h2><p id="rwhat"></p>
+  <label class="ui-field">Reason<textarea id="rtext" required placeholder="Agreed by phone with the supplier"></textarea><small>Finance sees this next to the payment.</small></label>
+  <footer><button type="button" data-close>Cancel</button><button class="ui-primary" value="ok">Approve invoice</button></footer></form></dialog>
+<script src="portal.js"></script>
+<script src="invoices.js"></script>
+</body>
+</html>

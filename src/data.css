@@ -1,0 +1,71 @@
+table { inline-size: 100%; border-collapse: collapse; }
+th { text-align: start; font-weight: 500; color: var(--ui-muted); }
+thead th { border-block-end: 1px solid var(--ui-control); }
+tbody th { color: var(--ui-fg); font-weight: 600; }
+tbody tr:hover { background: var(--ui-wash); }
+:is(th, td) small { display: block; font-weight: 400; }
+.ui-num { text-align: end; }
+.ui-scroll { position: relative; overflow-x: auto; }
+.ui-scroll th[scope=row] { min-inline-size: 11rem; }
+
+/* Label and value pairs */
+.ui-facts { display: grid; grid-template-columns: minmax(6rem, auto) 1fr; margin: 0; }
+.ui-facts > * { margin: 0; padding-block: var(--size-2); border-block-end: 1px solid var(--ui-line); }
+.ui-facts dt { padding-inline-end: var(--size-5); color: var(--ui-muted); font-weight: 400; }
+
+/* Totals in a line */
+.ui-sums { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--size-2) var(--size-6); margin: 0; }
+.ui-sums div { display: flex; gap: var(--size-2); }
+.ui-sums dt { margin: 0; color: var(--ui-muted); font-weight: 400; }
+.ui-sums dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Rows you can press */
+.ui-list { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--ui-line); }
+.ui-list > li { margin: 0; border-block-end: 1px solid var(--ui-line); }
+.ui-list > li > :is(button, a) { --btn-stroke: transparent; --btn-radius: 0; --btn-px: var(--size-4); --btn-py: var(--size-3); display: grid; grid-template-columns: 1fr auto; justify-items: start; gap: 0 var(--size-3); inline-size: 100%; padding: var(--size-3) var(--size-4); text-align: start; text-decoration: none; }
+.ui-list > li > :is(button, a):focus-visible { outline-offset: -2px; }
+.ui-list > li > :is([aria-pressed=true], [aria-current]) { background: var(--ui-wash); box-shadow: inset 3px 0 var(--ui-accent); }
+.ui-list > li > * > :nth-child(even):not(small) { justify-self: end; }
+.ui-list small { grid-column: 1 / -1; font-weight: 400; }
+
+/* Timeline: done above, now open, next below */
+.ui-rail { list-style: none; margin: 0; padding: 0; }
+.ui-rail > li { position: relative; margin: 0; padding: 0 0 var(--size-5) 2.25rem; }
+.ui-rail > li::before { content: ""; position: absolute; z-index: 1; inset-block-start: 4px; inset-inline-start: 0; inline-size: 14px; block-size: 14px; border: 2px solid var(--ui-accent); background: var(--ui-bg); }
+.ui-rail > li:not(:last-child)::after { content: ""; position: absolute; inset-block: 18px -4px; inset-inline-start: 6px; inline-size: 2px; background: var(--ui-line); }
+.ui-rail > [data-state=done] { color: var(--ui-muted); }
+.ui-rail > [data-state=done]::before { background: var(--ui-accent); }
+.ui-rail > [data-state=now]::before { background: linear-gradient(90deg, var(--ui-accent) 50%, var(--ui-bg) 0); }
+.ui-rail > [data-state=problem]::before { border-color: var(--ui-error); }
+
+/* A day on a clock. Set --from and --to (hours) on the parent,
+   and --at and --for (minutes since midnight, minutes) on each block. */
+.ui-hours { --span: calc((var(--to) - var(--from)) * 60); position: relative; min-inline-size: calc((var(--to) - var(--from)) * 6.5rem); block-size: 6rem; background: repeating-linear-gradient(90deg, var(--ui-line) 0 1px, transparent 0 calc(100% / (var(--to) - var(--from)))); }
+.ui-hours > * { position: absolute; inset-inline-start: calc((var(--at) - var(--from) * 60) / var(--span) * 100%); }
+.ui-hours > small { padding-inline-start: var(--size-1); }
+.ui-hours > button { --btn-px: .375rem; --btn-py: .25rem; --btn-radius: .25rem; --btn-stroke: var(--ui-accent); inset-block: 1.5rem 0; inline-size: calc(var(--for) / var(--span) * 100% - 2px); justify-content: start; align-items: start; overflow: hidden; background: var(--ui-bg); text-align: start; font-size: .75rem; line-height: 1.25; }
+.ui-hours > button:is(:hover, [aria-pressed=true]) { background: var(--ui-tint); }
+.ui-hours > button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--ui-accent); }
+.ui-hours > button[data-state=done] { --btn-color: var(--ui-on-accent); background: var(--ui-accent); }
+.ui-hours > button[data-state=problem] { --btn-stroke: var(--ui-error); --btn-color: var(--ui-error); }
+
+/* Seven days */
+.ui-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--size-1); list-style: none; margin: 0; padding: 0; }
+.ui-week > li { display: grid; justify-items: center; gap: var(--size-1); margin: 0; padding-block: var(--size-2); border-radius: var(--ui-radius); background: var(--ui-wash); color: var(--ui-muted); font-size: .8125rem; }
+.ui-week b { min-block-size: 1.5em; color: var(--ui-accent); }
+.ui-week > [data-state=done] { background: var(--ui-tint); }
+.ui-week > [aria-current] { box-shadow: inset 0 0 0 2px var(--ui-accent); color: var(--ui-fg); }
+
+/* One line over time. Drawn by chart() in ui.js. */
+.ui-chart { min-inline-size: 0; }
+.ui-chart > [data-part=plot] { position: relative; block-size: var(--chart, 15rem); touch-action: pan-y; border-radius: var(--ui-radius); }
+.ui-chart svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.ui-chart text { fill: var(--ui-muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.ui-chart [data-part=grid] { stroke: var(--ui-line); }
+.ui-chart [data-part=limit] { stroke: var(--ui-error); stroke-dasharray: 5 4; }
+.ui-chart [data-part=limit-text] { stroke: var(--ui-bg); stroke-width: 4; paint-order: stroke; }
+.ui-chart [data-part=line] { fill: none; stroke: var(--ui-accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ui-chart [data-part=cross] { stroke: var(--ui-control); }
+.ui-chart [data-part=dot] { fill: var(--ui-accent); stroke: var(--ui-bg); stroke-width: 2; }
+.ui-chart [data-part=tip] { position: absolute; z-index: 1; inset-block-start: 0; padding: var(--size-1) var(--size-2); border-radius: .25rem; background: var(--ui-fg); color: var(--ui-bg); font-size: .8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.ui-chart > details > div { max-block-size: 14rem; overflow: auto; }

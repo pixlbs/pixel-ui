@@ -1,0 +1,69 @@
+/* Change a value here and every project gets it on its next update.
+   Spacing (--size-*), type (--font-size-*) and radius (--radius-*) scales come from Fylgja.
+   Colours are light-dark(light, dark) and follow the system setting.
+   Light is paper: off-white with soft warm greys.
+   Dark is Gruvbox Dark, with a clearer blue (its own looks green) and
+   a slightly lighter red, so text in it stays readable. */
+:root {
+  --ui-fg: light-dark(#24221F, #EBDBB2);
+  --ui-muted: light-dark(#665F55, #BDAE93);
+  --ui-control: light-dark(#8A8174, #928374);        /* borders of things you can press or fill in */
+  --ui-line: light-dark(#E5E1D8, #504945);           /* dividers */
+  --ui-wash: light-dark(#F6F4EE, #32302F);           /* quiet surface */
+  --ui-tint: light-dark(#ECE8DF, #3C3836);           /* chosen or done */
+  --ui-tint-strong: light-dark(#DDD7CA, #504945);    /* time that is left */
+  --ui-bg: light-dark(#FDFCFA, #282828);
+  --ui-accent: light-dark(#173463, #8DB0D9);         /* actions, focus, state */
+  --ui-accent-strong: light-dark(#0F2547, #B4CCE8);
+  --ui-on-accent: light-dark(#FFF, #282828);
+  --ui-error: light-dark(#B3342A, #F58064);          /* problems only */
+
+  --ui-radius: .5rem;
+  --ui-radius-lg: .75rem;
+  --ui-tap: 2.25rem;            /* control height, larger on touch screens */
+  --ui-heading: 'Mona Sans', system-ui, sans-serif;
+
+  /* Fylgja hooks */
+  color-scheme: light dark;
+  accent-color: var(--ui-accent);
+  --scrollthumb-color: var(--ui-control);
+  --root-bg: var(--ui-bg);
+  --root-fg: var(--ui-fg);
+  --surface-color: var(--ui-wash);
+  --family-system: 'Inter', system-ui, sans-serif;
+  --family-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-size: .9375rem;
+  --line-height: 1.5;
+  --h-weight: 700;
+  --h-line: 1.2;
+  --h1-size: 1.75rem;
+  --h2-size: 1.25rem;
+  --h3-size: 1rem;
+  --h4-size: .9375rem;
+  --btn-stroke: var(--ui-control);
+  --btn-border-width: 1px;
+  --btn-radius: var(--ui-radius);
+  --btn-active-bg: var(--ui-tint);
+  --form-stroke: var(--ui-control);
+  --form-radius: var(--ui-radius);
+  --form-active-color: var(--ui-accent);
+  /* One grey that reads on light and dark */
+  --select-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' stroke='%238C857B'><path d='m6 9 6 6 6-6'/></svg>");
+  --control-radius: .1875rem;
+  --control-border-width: 1px;
+  --control-checked-bg: var(--ui-accent);
+  --control-checked-stroke: var(--ui-accent);
+  --control-checked-color: var(--ui-on-accent);
+  --table-stroke: var(--ui-line);
+  --table-px: var(--size-3);
+  --table-py: var(--size-2);
+  --code-bg: var(--ui-wash);
+  --code-stroke: transparent;
+}
+@media (pointer: coarse) { :root { --ui-tap: 2.75rem; --font-size: 1rem; } }
+
+/* Force one: <html data-theme="light">. Also works on a part of the page. */
+[data-theme] { background: var(--ui-bg); color: var(--ui-fg); }
+[data-theme=light] { color-scheme: light; }
+[data-theme=dark] { color-scheme: dark; }
+@media print { :root, [data-theme] { color-scheme: light; --ui-bg: #FFF; } }

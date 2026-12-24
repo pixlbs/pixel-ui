@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desks</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="../dist/ui.css">
+<script src="../dist/ui.global.js"></script>
+<link rel="stylesheet" href="portal.css">
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--size-6); align-items: start; }
+  .plan { display: block; inline-size: 100%; min-inline-size: 44rem; block-size: auto; }
+  .plan .wall { fill: none; stroke: var(--ui-fg); stroke-width: 4; stroke-linejoin: round; } .plan .room { fill: var(--ui-wash); stroke: var(--ui-control); stroke-width: 2; }
+  .plan .door { stroke: var(--ui-bg); stroke-width: 7; } .plan .window { stroke: var(--ui-tint-strong); stroke-width: 4; }
+  .plan text { fill: var(--ui-muted); font-size: 13px; } .plan .plant { fill: none; stroke: var(--ui-control); stroke-width: 1.5; }
+  .desk { cursor: pointer; outline: 0; transition: opacity .15s; }
+  .desk rect { fill: var(--ui-bg); stroke: var(--ui-accent); stroke-width: 1.75; } .desk circle { fill: var(--ui-bg); stroke: var(--ui-accent); stroke-width: 1.75; }
+  .desk text { fill: var(--ui-accent); font-size: 14px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+  .desk.taken :is(rect, circle) { fill: var(--ui-tint-strong); stroke: none; } .desk.taken text { fill: var(--ui-fg); font-weight: 500; }
+  .desk.mine :is(rect, circle) { fill: var(--ui-accent); } .desk.mine text { fill: var(--ui-on-accent); }
+  .desk:hover rect { stroke: var(--ui-accent); stroke-width: 3; } .desk .ring { display: none; }
+  .desk:is(.on, :focus-visible) .ring { display: block; fill: none; stroke: var(--ui-accent); stroke-width: 2.5; }
+  .desk.dim { opacity: .25; }
+  .key { display: flex; gap: var(--size-5); margin-block: var(--size-3) 0; } .key i { display: inline-block; inline-size: 14px; block-size: 10px; margin-inline-end: 6px; border: 1.5px solid var(--ui-accent); }
+  .ui-week button { --btn-stroke: transparent; --btn-px: 0; display: grid; justify-items: center; inline-size: 100%; line-height: 1.3; font-size: .8125rem; }
+  .ui-week.five { grid-template-columns: repeat(5, 1fr); } .ui-week.five > li { padding: 0; }
+  @media (width < 75rem) { .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="ui-shell ui-two">
+<aside class="ui-side" data-page="Desks"></aside>
+<main>
+  <header class="ui-row ui-between"><h1>Desks</h1><small>Second floor, week of 11 January</small></header>
+  <div class="cols">
+    <section>
+      <div class="ui-row" style="gap: .25rem 1.5rem; margin-block-end: 1rem">
+        <input type="search" id="find" aria-label="Find a colleague" placeholder="Find a colleague" style="inline-size: 13rem">
+        <label class="ui-check"><input type="checkbox" data-need="screens"> Two screens</label>
+        <label class="ui-check"><input type="checkbox" data-need="stand"> Standing desk</label>
+        <label class="ui-check"><input type="checkbox" data-need="quiet"> Quiet area</label>
+      </div>
+      <div class="ui-scroll"><svg class="plan" viewBox="0 0 900 520" id="plan" role="group" aria-label="Floor plan"></svg></div>
+      <div class="key"><small><i></i>Free</small><small><i style="background: var(--ui-tint-strong); border-color: transparent"></i>Taken</small><small><i style="background: var(--ui-accent)"></i>Yours</small></div>
+    </section>
+    <aside class="ui-stack">
+      <h2>Your week</h2>
+      <ol class="ui-week five" id="week"></ol>
+      <section class="ui-card" id="card" aria-live="polite"></section>
+      <small id="free"></small>
+    </aside>
+  </div>
+</main>
+</div>
+<script src="portal.js"></script>
+<script src="desks.js"></script>
+</body>
+</html>

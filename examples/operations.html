@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operations</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="../dist/ui.css">
+<script src="../dist/ui.global.js"></script>
+<link rel="stylesheet" href="portal.css">
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: var(--size-8); align-items: start; }
+  .services button.service { grid-template-columns: 9.5rem minmax(0, 1fr) 4.5rem 4.5rem; align-items: center; gap: var(--size-4); padding-inline: var(--size-3); font-variant-numeric: tabular-nums; }
+  .strip { display: flex; align-items: end; gap: 2px; inline-size: 100%; block-size: 1.5rem; }
+  .strip i { flex: 1; block-size: 100%; background: var(--ui-tint-strong); }
+  .strip .slow { background: linear-gradient(var(--ui-tint-strong) 50%, var(--ui-accent) 0); } .strip .down { background: var(--ui-error); }
+  #runbook .ui-facts, #runbook .ui-field { inline-size: 100%; text-align: start; }
+  @media (width < 80rem) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (width < 40rem) { .services button.service { grid-template-columns: 1fr auto auto; } .strip { grid-row: 2; grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<div class="ui-shell ui-two">
+<aside class="ui-side" data-page="Operations"></aside>
+<main>
+  <header class="ui-row ui-between"><h1>Operations</h1><span class="ui-state" id="overall"></span></header>
+  <section class="ui-card" id="incident" data-state="problem" style="margin-block-end: 2rem">
+    <header><h2>Payments are slow at checkout</h2><span class="ui-state" data-state="problem">Open for 22 min</span></header>
+    <p>Paying takes more than a second, about six times longer than normal. It started two minutes after version 3.8.2 went live.</p>
+    <div class="ui-row"><button type="button" class="ui-primary" id="open">Start runbook</button><small id="owner">Nobody has taken this yet.</small></div>
+  </section>
+  <div class="cols">
+    <div class="ui-stack" style="--gap: 2rem">
+      <section>
+        <div class="ui-row ui-between"><h2 id="chart-title"></h2><span><b class="ui-number" id="now"></b> <small>ms now</small></span></div>
+        <div class="ui-chart" id="chart" style="margin-block-start: .75rem"></div>
+      </section>
+      <section class="services">
+        <div class="ui-row ui-between" style="margin-block-end: .5rem"><h2>Services</h2><small>Last 60 days. Half filled was slow, red was down.</small></div>
+        <ul class="ui-list" id="services"></ul>
+      </section>
+    </div>
+    <aside class="ui-stack" style="--gap: 2rem">
+      <section><h2>On call</h2><p style="margin: 0"><b>Lotte Claes</b><br><small>Until Friday, 09:00. Then Karim Haddad.</small></p></section>
+      <section><h2>Today</h2><ol class="ui-rail" id="rail"></ol></section>
+    </aside>
+  </div>
+</main>
+</div>
+<dialog class="ui-full ui-drain" style="--value: 0%" id="runbook" aria-labelledby="step-title">
+  <div class="ui-focus" id="focus">
+    <div class="ui-steps" id="steps" aria-hidden="true"></div>
+    <div class="ui-row ui-between"><small>Runbook: slow payments</small><button type="button" class="ui-sm ui-quiet" data-close>Close</button></div>
+    <main><h1 id="step-title"></h1><div id="step-body" class="ui-stack" style="inline-size: 100%; justify-items: center"></div></main>
+    <button type="button" class="ui-primary ui-lg ui-block" id="step-go"></button>
+  </div>
+</dialog>
+<script src="portal.js"></script>
+<script src="operations.js"></script>
+</body>
+</html>

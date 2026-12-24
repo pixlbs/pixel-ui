@@ -1,0 +1,39 @@
+.ui-card { display: grid; gap: var(--size-3); align-content: start; min-inline-size: 0; padding: var(--size-4); border: 1px solid var(--ui-line); border-radius: var(--ui-radius-lg); background: var(--ui-bg); }
+.ui-card > *, .ui-tile > * { margin: 0; }
+.ui-card > header, .ui-card > footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--size-2); }
+.ui-card > header > * { margin: 0; }
+.ui-card > footer { padding-block-start: var(--size-3); border-block-start: 1px solid var(--ui-line); }
+.ui-card.ui-plain { border-color: transparent; background: var(--ui-wash); }
+.ui-card[aria-current=true] { border-color: var(--ui-accent); box-shadow: inset 0 0 0 1px var(--ui-accent); }
+.ui-card[data-state=problem] { border-color: var(--ui-error); }
+
+/* The whole card is the link */
+a.ui-card { color: inherit; text-decoration: none; }
+a.ui-card:hover { border-color: var(--ui-control); background: var(--ui-wash); }
+
+/* Picture or drawing on top */
+.ui-card > .ui-media { margin: calc(var(--size-4) * -1) calc(var(--size-4) * -1) 0; padding: var(--size-4); background: var(--ui-wash); border-radius: calc(var(--ui-radius-lg) - 1px) calc(var(--ui-radius-lg) - 1px) 0 0; }
+.ui-card > img.ui-media { inline-size: calc(100% + var(--size-4) * 2); max-inline-size: none; padding: 0; }
+
+/* Nothing here yet */
+.ui-empty { display: grid; justify-items: center; gap: var(--size-3); padding: var(--size-10) var(--size-4); text-align: center; color: var(--ui-muted); border: 1px dashed var(--ui-control); border-radius: var(--ui-radius-lg); }
+.ui-empty > * { margin: 0; }
+
+/* ---------- Tiles: a control and its state in one ---------- */
+.ui-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile, 9rem)), 1fr)); gap: var(--size-2); }
+.ui-tile {
+  display: grid; align-content: space-between; justify-content: stretch; justify-items: stretch; gap: var(--size-2);
+  min-inline-size: 0; min-block-size: 6rem; padding: var(--size-3);
+  border: 2px solid transparent; border-radius: var(--ui-radius); background: var(--ui-wash);
+  color: var(--ui-fg); text-align: start; line-height: 1.3; font-weight: 500;
+}
+button.ui-tile:hover { background: var(--ui-tint); }
+.ui-tile.ui-wide { grid-column: 1 / -1; }
+.ui-tile:is([data-state=done], [aria-pressed=true]) { background: var(--ui-tint); color: var(--ui-accent); }
+.ui-tile[aria-pressed=true] { border-color: var(--ui-accent); }
+.ui-tile[data-state=now] { background: var(--ui-bg); border-color: var(--ui-accent); }
+.ui-tile[data-state=problem] { background: var(--ui-bg); border-color: var(--ui-error); }
+.ui-tile small { display: block; font-weight: 400; }
+/* Drains as time passes: style="--value: 70%" */
+.ui-tile.ui-drain { background: linear-gradient(90deg, var(--ui-tint-strong) var(--value, 100%), var(--ui-wash) 0) border-box; }
+.ui-tile.ui-drain small { color: inherit; }

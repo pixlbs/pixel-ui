@@ -1,0 +1,28 @@
+{
+  "name": "@pixel-labs/ui",
+  "version": "1.0.0",
+  "description": "Light, functional UI system for internal tools and one-off apps. Built on Fylgja CSS.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": { "types": "./src/ui.d.ts", "default": "./dist/ui.js" },
+    "./ui.css": "./dist/ui.css",
+    "./dist/*": "./dist/*"
+  },
+  "types": "./src/ui.d.ts",
+  "style": "./dist/ui.css",
+  "sideEffects": true,
+  "files": ["dist", "src/ui.d.ts", "licenses"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check.mjs",
+    "start": "node scripts/build.mjs && python3 -m http.server 4400 --bind 127.0.0.1",
+    "version": "npm run build && npm test && git add dist"
+  },
+  "devDependencies": {
+    "@fylgja/base": "2.3.0",
+    "@fylgja/tokens": "2.3.0",
+    "@fylgja/utilities": "2.2.1",
+    "esbuild": "0.28.2"
+  }
+}

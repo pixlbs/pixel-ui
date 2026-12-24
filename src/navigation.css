@@ -1,0 +1,32 @@
+.ui-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-2) var(--size-5); padding: var(--size-2) var(--size-5); border-block-end: 1px solid var(--ui-line); }
+.ui-topbar > :last-child:not(:only-child) { margin-inline-start: auto; }
+.ui-topbar h1 { margin: 0; font-size: var(--font-size-3); }
+
+/* Links between views */
+.ui-tabs { display: flex; gap: var(--size-5); overflow-x: auto; }
+.ui-tabs a { padding-block: var(--size-2); color: var(--ui-muted); text-decoration: none; white-space: nowrap; border-block-end: 2px solid transparent; }
+.ui-tabs a:hover { color: var(--ui-fg); }
+.ui-tabs a[aria-current] { color: var(--ui-fg); font-weight: 600; border-color: var(--ui-accent); }
+
+.ui-sidenav { display: grid; gap: 2px; align-content: start; }
+.ui-sidenav a { padding: var(--size-2) var(--size-3); border-radius: var(--ui-radius); text-decoration: none; }
+.ui-sidenav a:hover { background: var(--ui-tint); }
+.ui-sidenav a[aria-current] { background: var(--ui-bg); font-weight: 600; box-shadow: 0 0 0 1px var(--ui-line); }
+
+/* App menu, first in a ui-shell: name, links and an optional footer. A bar with tabs on phones. */
+.ui-side { position: sticky; inset-block-start: 0; align-self: start; display: flex; flex-direction: column; gap: var(--size-5); block-size: 100dvh; overflow-y: auto; }
+.ui-side > * { margin: 0; }
+.ui-side > :is(strong, small) { padding-inline: var(--size-3); }
+.ui-side > strong { font-family: var(--ui-heading); font-size: var(--font-size-3); }
+.ui-side > footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-3); margin-block-start: auto; padding-inline: var(--size-3); }
+.ui-side .ui-segment { background: var(--ui-tint); }
+@media (width < 60rem) {
+  .ui-side { position: static; align-self: auto; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: var(--size-2); block-size: auto; padding: var(--size-3); }
+  .ui-side > footer { margin: 0; padding-inline-end: 0; }
+  .ui-side > :is(nav, small) { order: 1; flex: 0 0 100%; }
+  .ui-side .ui-sidenav { display: flex; overflow-x: auto; padding: 1px; }
+  .ui-side .ui-sidenav a { white-space: nowrap; }
+}
+
+/* Thumb-reach actions that stay at the bottom */
+.ui-dock { position: sticky; inset-block-end: 0; z-index: 10; display: flex; align-items: center; gap: var(--size-2); padding: var(--size-3) var(--size-4) calc(var(--size-3) + env(safe-area-inset-bottom, 0px)); border-block-start: 1px solid var(--ui-line); background: var(--ui-bg); }

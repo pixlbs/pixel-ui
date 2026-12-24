@@ -1,0 +1,40 @@
+/* Works on <button> as is. On a link, add Fylgja's .btn: <a class="btn ui-primary"> */
+:is(button, .btn, [type=submit], [type=button], [type=reset]) { min-block-size: var(--ui-tap); }
+
+.ui-primary {
+  --btn-bg: var(--ui-accent); --btn-stroke: var(--ui-accent); --btn-color: var(--ui-on-accent);
+  --btn-hover-bg: var(--ui-accent-strong); --btn-active-bg: var(--ui-fg);
+}
+.ui-quiet { --btn-stroke: transparent; --btn-color: var(--ui-muted); --btn-hover-color: var(--ui-fg); }
+.ui-danger { --btn-stroke: var(--ui-error); --btn-color: var(--ui-error); --btn-active-bg: transparent; }
+.ui-link {
+  --btn-stroke: transparent; --btn-px: 0; --btn-py: 0; --btn-hover-bg: transparent; --btn-active-bg: transparent;
+  text-align: start; text-decoration: underline; text-decoration-color: var(--ui-control); text-underline-offset: .2em;
+}
+.ui-link:hover { text-decoration-color: currentcolor; }
+
+:is(button, .btn).ui-sm { min-block-size: 1.875rem; --btn-px: .625rem; --btn-py: .125rem; font-size: .8125rem; }
+:is(button, .btn).ui-lg { min-block-size: 3.75rem; --btn-px: 1.5rem; font-size: 1.0625rem; font-weight: 600; }
+.ui-block { inline-size: 100%; }
+.ui-icon { --btn-px: 0; --btn-py: 0; line-height: 1; inline-size: var(--ui-tap); flex: none; font-size: 1.125rem; }
+.ui-icon.ui-sm { inline-size: 1.875rem; }
+
+/* On/off button: aria-pressed */
+button[aria-pressed=true] { --btn-stroke: var(--ui-accent); --btn-color: var(--ui-accent); }
+
+/* Working: aria-busy. Keeps the label, so the width does not jump. */
+button[aria-busy=true] { pointer-events: none; }
+button[aria-busy=true]::before {
+  content: ""; inline-size: 10px; block-size: 10px; border: 1.5px solid currentcolor;
+  background: linear-gradient(currentcolor 0 0) 0 0 / 50% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button[aria-busy=true]::before { animation: ui-busy 1s steps(2, jump-none) infinite; }
+}
+@keyframes ui-busy { from { background-position: 0 0; } to { background-position: 100% 0; } }
+
+.ui-group { display: inline-flex; }
+.ui-group > * { border-radius: 0; margin-inline-start: -1px; }
+.ui-group > :first-child { border-start-start-radius: var(--ui-radius); border-end-start-radius: var(--ui-radius); margin: 0; }
+.ui-group > :last-child { border-start-end-radius: var(--ui-radius); border-end-end-radius: var(--ui-radius); }
+.ui-group > :is(:hover, :focus-visible, [aria-pressed=true]) { z-index: 1; position: relative; }

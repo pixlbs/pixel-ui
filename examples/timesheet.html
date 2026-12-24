@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timesheet</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="../dist/ui.css">
+<script src="../dist/ui.global.js"></script>
+<link rel="stylesheet" href="portal.css">
+<style>
+  td input[type=time] { inline-size: 7rem; } td input[type=number] { inline-size: 5rem; }
+  tr[aria-selected=true] { background: var(--ui-tint); }
+</style>
+</head>
+<body>
+<div class="ui-shell ui-two">
+<aside class="ui-side" data-page="Timesheet"></aside>
+<main class="ui-stack">
+  <header class="ui-row ui-between"><div><h1 style="margin: 0">Timesheet</h1><small>Wednesday 23 December 2026</small></div><button type="button" class="ui-primary" id="log"></button></header>
+  <div class="ui-scroll"><div class="ui-hours" id="hours" style="--from: 9; --to: 17"></div></div>
+  <div class="ui-scroll"><table>
+    <thead><tr><th><span class="sr-only">Include</span></th><th>Work</th><th>Start</th><th>Minutes</th><th>Service</th><th>State</th><th><span class="sr-only">Action</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <dl class="ui-sums" id="sums"></dl>
+</main>
+</div>
+<dialog id="service" aria-labelledby="st">
+  <form method="dialog">
+    <h2 id="st">Choose a service</h2>
+    <label class="ui-field"><span id="sfor"></span>
+      <select id="services"><option>E-com support</option><option>Hosting and operations</option><option>Internal meetings</option><option>Internal admin</option></select>
+    </label>
+    <footer><button type="button" data-close>Cancel</button><button class="ui-primary" value="use">Use this service</button></footer>
+  </form>
+</dialog>
+<script src="portal.js"></script>
+<script>
+  // Example: a day on a clock with an editable table. Made-up data, nothing is sent.
+  const $ = (id) => document.getElementById(id);
+  const e = (start, minutes, title, ref, service, extra) => ({ start, minutes, title, ref, service, on: !!service, logged: false, ...extra });
+  const entries = [
+    e('09:00', 45, 'Checkout shows the wrong VAT', 'SUPPORT-101', 'E-com support', { logged: true, on: false }),
+    e('09:45', 90, 'Opening hours per store', 'ACME-42', 'E-com support'),
+    e('11:15', 30, 'Weekly planning', 'Internal', 'Internal meetings'),
+    e('13:00', 60, 'Slow category pages after the upgrade', 'SUPPORT-108', 'E-com support'),
+    e('14:15', 30, 'Newsletter form rejects valid addresses', 'SUPPORT-112', ''),
+    e('14:45', 45, 'Deploy the release and check the shop', 'Operations', 'Hosting and operations'),
+    e('15:30', 15, 'Mail and chat', 'Internal', 'Internal admin'),
+  ];
+  let selected = 1, choosing = null;
+  const at = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const total = (list) => ui.duration(list.reduce((n, x) => n + x.minutes, 0));
+  const state = (x) => x.logged ? ['done', 'Logged'] : !x.service ? ['problem', 'No service'] : ['todo', 'Ready'];
+
+  // Drawing again replaces the rows, so put the keyboard back where it was
+  function render() {
+    const active = document.activeElement, cell = active.closest('#rows td'), row = cell?.parentElement.dataset.i, block = active.closest('#hours') && active.dataset.i;
+    draw();
+    if (cell) $('rows').querySelector(`[data-i="${row}"]`).cells[cell.cellIndex].querySelector('button, input:not(:disabled)')?.focus();
+    if (block) $('hours').querySelector(`[data-i="${block}"]`).focus();
+  }
+  function draw() {
+    const ready = entries.filter((x) => x.on && !x.logged && x.service);
+    $('log').textContent = `Log ${ready.length} ${ready.length === 1 ? 'entry' : 'entries'}`;
+    $('hours').innerHTML = [9, 10, 11, 12, 13, 14, 15, 16].map((h) => `<small style="--at: ${h * 60}">${h}:00</small>`).join('')
+      + entries.map((x, i) => `<button type="button" data-i="${i}" data-state="${state(x)[0]}" aria-pressed="${i === selected}" aria-label="${x.title}, ${x.start}, ${ui.duration(x.minutes)}" title="${x.title}" style="--at: ${at(x.start)}; --for: ${x.minutes}">${x.minutes >= 30 ? x.title : ''}</button>`).join('');
+    $('rows').innerHTML = entries.map((x, i) => {
+      const off = x.logged ? 'disabled' : '';
+      return `<tr data-i="${i}" aria-selected="${i === selected}">
+        <td><input type="checkbox" data-f="on" aria-label="Include ${x.title}" ${x.on ? 'checked' : ''} ${off || (x.service ? '' : 'disabled')}></td>
+        <th scope="row">${x.title}<small>${x.ref}</small></th>
+        <td><input type="time" data-f="start" aria-label="Start" value="${x.start}" ${off}></td>
+        <td><input type="number" data-f="minutes" aria-label="Minutes" min="15" step="15" value="${x.minutes}" ${off}></td>
+        <td>${x.logged ? x.service : `<button type="button" class="ui-link" data-do="service">${x.service || 'Choose service'}</button>`}</td>
+        <td><span class="ui-state" data-state="${state(x)[0]}">${state(x)[1]}</span></td>
+        <td class="ui-num"><button type="button" class="ui-sm" data-do="${x.logged ? 'undo' : 'log'}">${x.logged ? 'Undo' : 'Log'}</button></td>
+      </tr>`;
+    }).join('');
+    $('sums').innerHTML = [['Total', entries], ['Selected', ready], ['Logged', entries.filter((x) => x.logged)]]
+      .map(([label, list]) => `<div><dt>${label}</dt><dd>${total(list)}</dd></div>`).join('');
+  }
+  function log(list) {
+    list.forEach((x) => (x.logged = true));
+    render();
+    ui.toast(`Logged ${total(list)}`, { action: 'Undo', onAction: () => { list.forEach((x) => (x.logged = false)); render(); } });
+  }
+  function choose(x) { choosing = x; $('sfor').textContent = x.title; $('services').value = x.service || 'E-com support'; $('service').returnValue = ''; $('service').showModal(); }
+
+  $('hours').addEventListener('click', (ev) => { const b = ev.target.closest('[data-i]'); if (b) { selected = Number(b.dataset.i); render(); } });
+  $('rows').addEventListener('change', (ev) => {
+    const x = entries[ev.target.closest('tr').dataset.i], f = ev.target.dataset.f;
+    if (f === 'on') x.on = ev.target.checked;
+    else if (f === 'minutes') x.minutes = Math.max(1, Number(ev.target.value) || 15);
+    else if (ev.target.value) x.start = ev.target.value;
+    render();
+  });
+  $('rows').addEventListener('click', (ev) => {
+    const row = ev.target.closest('tr'), action = ev.target.closest('[data-do]')?.dataset.do;
+    if (!action) return;
+    const x = entries[row.dataset.i];
+    if (action === 'undo') { x.logged = false; render(); }
+    else if (action === 'service' || !x.service) choose(x);
+    else log([x]);
+  });
+  $('service').addEventListener('close', () => {
+    if ($('service').returnValue === 'use') { choosing.service = $('services').value; choosing.on = true; render(); }
+  });
+  $('log').addEventListener('click', () => {
+    const ready = entries.filter((x) => x.on && !x.logged && x.service);
+    ready.length ? log(ready) : ui.toast('Nothing left to log');
+  });
+  render();
+</script>
+</body>
+</html>

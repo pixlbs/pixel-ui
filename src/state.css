@@ -1,0 +1,29 @@
+/* One vocabulary for state, everywhere: data-state="todo | now | done | problem".
+   Outline, half, filled, split. Shape carries the meaning, so it works without colour. */
+.ui-state { display: inline-flex; align-items: center; gap: var(--size-2); white-space: nowrap; }
+.ui-state::before, .ui-pixels > i {
+  content: ""; flex: none; inline-size: var(--px, 10px); block-size: var(--px, 10px);
+  border: 1.5px solid var(--ui-accent);
+}
+:is(.ui-state)[data-state=done]::before, .ui-pixels > [data-state=done] { background: var(--ui-accent); }
+:is(.ui-state)[data-state=now]::before, .ui-pixels > [data-state=now] { background: linear-gradient(90deg, var(--ui-accent) 50%, transparent 0); }
+.ui-state[data-state=problem] { color: var(--ui-error); font-weight: 600; }
+.ui-state[data-state=problem]::before {
+  --p: conic-gradient(var(--ui-error) 0 0); border: 0;
+  background: var(--p) 0 0, var(--p) 100% 0, var(--p) 0 100%, var(--p) 100% 100%;
+  background-size: 40% 40%; background-repeat: no-repeat;
+}
+
+/* Count small things: sets, rounds, glasses */
+.ui-pixels { display: inline-flex; gap: calc(var(--px, 10px) * .4); vertical-align: middle; }
+.ui-pixels.ui-lg { --px: 22px; }
+.ui-pixels.ui-lg > i { border-width: 2px; }
+
+/* Steps in a flow */
+.ui-steps { display: flex; gap: 4px; }
+.ui-steps > i { flex: 1; block-size: 6px; background: var(--ui-line); }
+.ui-steps > [data-state=done] { background: var(--ui-accent); }
+.ui-steps > [data-state=now] { background: linear-gradient(90deg, var(--ui-accent) 50%, var(--ui-line) 0); }
+
+/* A share of a whole: style="--value: 70%" */
+.ui-bar { display: block; block-size: 8px; background: linear-gradient(90deg, var(--ui-accent) var(--value, 0%), var(--ui-line) 0); }
