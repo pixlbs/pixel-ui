@@ -35,5 +35,5 @@ button.ui-tile:hover { background: var(--ui-tint); }
 .ui-tile[data-state=problem] { background: var(--ui-bg); border-color: var(--ui-error); }
 .ui-tile small { display: block; font-weight: 400; }
 /* Drains as time passes: style="--value: 70%" */
-.ui-tile.ui-drain { background: linear-gradient(90deg, var(--ui-tint-strong) var(--value, 100%), var(--ui-wash) 0) border-box; }
+.ui-tile.ui-drain { background: linear-gradient(90deg, var(--ui-tint-strong) var(--ui-drain), var(--ui-wash) 0) border-box; }
 .ui-tile.ui-drain small { color: inherit; }

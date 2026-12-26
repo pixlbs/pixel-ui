@@ -1,6 +1,13 @@
 .ui-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-2) var(--size-5); padding: var(--size-2) var(--size-5); border-block-end: 1px solid var(--ui-line); }
 .ui-topbar > :last-child:not(:only-child) { margin-inline-start: auto; }
-.ui-topbar h1 { margin: 0; font-size: var(--font-size-3); }
+.ui-topbar h1 { margin: 0; }
+
+/* App name, with loose pixels in front */
+.ui-topbar h1, .ui-side > strong { display: flex; align-items: center; gap: 4px; font: 700 1.25rem/1.2 var(--ui-title); letter-spacing: -.03em; }
+:is(.ui-topbar h1, .ui-side > strong)::before {
+  content: ''; flex: none; inline-size: 4px; block-size: 4px; margin: 0 8px 16px 0; background: var(--ui-control);
+  box-shadow: 0 16px var(--ui-control), 4px 4px var(--ui-accent), 8px 0, 0 8px, 8px 8px, 4px 12px, 8px 16px;
+}
 
 /* Links between views */
 .ui-tabs { display: flex; gap: var(--size-5); overflow-x: auto; }
@@ -17,7 +24,6 @@
 .ui-side { position: sticky; inset-block-start: 0; align-self: start; display: flex; flex-direction: column; gap: var(--size-5); block-size: 100dvh; overflow-y: auto; }
 .ui-side > * { margin: 0; }
 .ui-side > :is(strong, small) { padding-inline: var(--size-3); }
-.ui-side > strong { font-family: var(--ui-heading); font-size: var(--font-size-3); }
 .ui-side > footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-3); margin-block-start: auto; padding-inline: var(--size-3); }
 .ui-side .ui-segment { background: var(--ui-tint); }
 @media (width < 60rem) {

@@ -22,6 +22,7 @@
   --ui-radius-lg: .75rem;
   --ui-tap: 2.25rem;            /* control height, larger on touch screens */
   --ui-heading: 'Mona Sans', system-ui, sans-serif;
+  --ui-title: 'Unbounded', var(--ui-heading);        /* only the app name */
 
   /* Fylgja hooks */
   color-scheme: light dark;

@@ -27,7 +27,14 @@
 .ui-focus > main > * { margin: 0; }
 /* Background that drains with the timer: style="--value: 70%".
    On ui-focus it fills the column, on the body or a full screen dialog it fills the screen. */
-.ui-drain { background: linear-gradient(0deg, var(--ui-tint) var(--value, 100%), transparent 0) var(--ui-bg); }
+.ui-drain { --ui-drain: var(--value, 100%); background: linear-gradient(0deg, var(--ui-tint) var(--ui-drain), transparent 0) var(--ui-bg); }
+/* The clock ticks a few times a second: glide between ticks. */
+@property --ui-drain { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .ui-drain { transition: --ui-drain .3s linear; }
+  /* a dialog also keeps its own fade */
+  dialog.ui-drain { transition: --ui-drain .3s linear, translate var(--speed), opacity var(--speed), display var(--speed) allow-discrete, overlay var(--speed) allow-discrete; }
+}
 
 /* Remote: a display, and keys that never move */
 .ui-remote { display: grid; grid-template-rows: 1fr auto; min-block-size: 100dvh; inline-size: min(34rem, 100%); margin-inline: auto; }

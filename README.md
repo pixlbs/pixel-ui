@@ -8,12 +8,12 @@ See every part with its HTML: run `npm start` and open http://localhost:4400, or
 
 ## Use it in a project
 
-Needs the repo on GitHub as `pixlbs/ui`.
+The repo is [pixlbs/pixel-ui](https://github.com/pixlbs/pixel-ui). Installing by version needs a release tag, see [Update once](#update-once).
 
 ### With npm (Astro, Vite, Laravel)
 
 ```sh
-npm install "git+ssh://git@github.com/pixlbs/ui.git#semver:^1.0.0"
+npm install "git+ssh://git@github.com/pixlbs/pixel-ui.git#semver:^1.0.0"
 ```
 
 ```js
@@ -24,7 +24,7 @@ import { toast, timer } from '@pixel-labs/ui'; // only if you need it
 ### Without a build step (Python, plain HTML, a small Node server)
 
 ```sh
-git submodule add git@github.com:pixlbs/ui.git ui
+git submodule add git@github.com:pixlbs/pixel-ui.git ui
 ```
 
 ```html
@@ -70,6 +70,7 @@ Projects never change by themselves: each one stays on its version until you upd
 - **State:** always `data-state="todo | now | done | problem"`, always with a word next to it.
 - **Buttons:** one `ui-primary` per view. Say what it does: "Log 5 entries", not "OK".
 - **Access (WCAG 2.2 AA):** give every field a label. Anything you can drag also needs a button or field that does the same. If you redraw a part of the page, put the focus back. Give a `ui-scroll` without controls in it `tabindex="0"`, `role="region"` and an `aria-label`.
+- **App name:** the `h1` in `ui-topbar` or the `strong` in `ui-side` gets its own font and loose pixels. Just write the name.
 - **Colour:** use the variables. No new colours in a project.
 
 ## Light and dark
